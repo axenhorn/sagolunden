@@ -1,0 +1,163 @@
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&display=swap');
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+  --text-5xl: 48px;
+  --text-5xl--line-height: 52px;
+  --font-display: "Baloo 2", system-ui, sans-serif;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0a2422;
+  --surface: #123330;
+  --text: #fdf6e9;
+  --dim: #a8c8bd;
+  --border: rgba(255, 255, 255, 0.14);
+  --accent: #fbbf24;
+  --on-accent: #3a2403;
+  --radius: 16px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0a2422;
+    --surface: #123330;
+    --text: #fdf6e9;
+    --dim: #a8c8bd;
+    --border: rgba(255, 255, 255, 0.14);
+    --accent: #fbbf24;
+    --on-accent: #3a2403;
+  }
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2rem;
+  }
+  body {
+    font-family: system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    overscroll-behavior: none;
+  }
+}
+
+/* ---- Sagolunden game animations ---- */
+
+@keyframes sg-pop-in {
+  0% { transform: scale(0.3); opacity: 0; }
+  60% { transform: scale(1.18); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes sg-clear {
+  0% { transform: scale(1); opacity: 1; filter: brightness(1.6); }
+  100% { transform: scale(1.55); opacity: 0; filter: brightness(2.2); }
+}
+@keyframes sg-particle {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) scale(0.2); opacity: 0; }
+}
+@keyframes sg-float-score {
+  0% { transform: translate(-50%, 0) scale(0.7); opacity: 0; }
+  18% { opacity: 1; transform: translate(-50%, -14px) scale(1.15); }
+  100% { transform: translate(-50%, -52px) scale(1); opacity: 0; }
+}
+@keyframes sg-hint-pulse {
+  0%, 100% { transform: scale(1); filter: brightness(1); }
+  50% { transform: scale(1.14); filter: brightness(1.45); }
+}
+@keyframes sg-selected {
+  0%, 100% { transform: scale(1.1) rotate(-3deg); }
+  50% { transform: scale(1.16) rotate(3deg); }
+}
+@keyframes sg-twinkle {
+  0%, 100% { opacity: 0.15; transform: scale(0.7); }
+  50% { opacity: 0.95; transform: scale(1.25); }
+}
+@keyframes sg-firefly {
+  0% { transform: translate(0, 0); opacity: 0; }
+  12% { opacity: 0.9; }
+  50% { transform: translate(var(--fx), var(--fy)); opacity: 0.55; }
+  88% { opacity: 0.9; }
+  100% { transform: translate(0, 0); opacity: 0; }
+}
+@keyframes sg-bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+@keyframes sg-star-in {
+  0% { transform: scale(0) rotate(-40deg); opacity: 0; }
+  60% { transform: scale(1.35) rotate(8deg); opacity: 1; }
+  100% { transform: scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes sg-modal-in {
+  0% { transform: translateY(36px) scale(0.94); opacity: 0; }
+  100% { transform: translateY(0) scale(1); opacity: 1; }
+}
+@keyframes sg-combo-text {
+  0% { transform: translate(-50%, -50%) scale(0.4) rotate(-4deg); opacity: 0; }
+  22% { transform: translate(-50%, -50%) scale(1.18) rotate(2deg); opacity: 1; }
+  70% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -64%) scale(0.96); opacity: 0; }
+}
+@keyframes sg-shake {
+  0%, 100% { transform: translate(0, 0); }
+  25% { transform: translate(3px, -2px); }
+  50% { transform: translate(-3px, 2px); }
+  75% { transform: translate(2px, 2px); }
+}
+@keyframes sg-wing-flap {
+  0%, 100% { transform: rotate(-14deg); }
+  50% { transform: rotate(22deg); }
+}
+@keyframes sg-glow-pulse {
+  0%, 100% { filter: drop-shadow(0 0 4px rgba(251, 191, 36, 0.75)); }
+  50% { filter: drop-shadow(0 0 11px rgba(251, 191, 36, 1)); }
+}
+@keyframes sg-bloom {
+  0% { transform: scale(0.2); opacity: 0; }
+  60% { transform: scale(1.3); opacity: 1; }
+  100% { transform: scale(1); opacity: 1; }
+}
+@keyframes sg-sway {
+  0%, 100% { transform: rotate(-2.5deg); }
+  50% { transform: rotate(2.5deg); }
+}
+
+.sg-tile-move {
+  transition: transform 300ms cubic-bezier(0.34, 1.3, 0.64, 1);
+  will-change: transform;
+}
+.sg-tile-clearing {
+  animation: sg-clear 270ms ease-out forwards;
+}
+.sg-tile-born {
+  animation: sg-pop-in 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sg-tile-move { transition-duration: 60ms; }
+}

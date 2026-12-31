@@ -1,0 +1,16 @@
+# Sagolunden – bara sagolunden.axenhorn.app är den publika adressen.
+# Direkta besök på sagolunden.axenhorn.se skickas hit med 308, utom
+# förfrågningar som kommer via Cloudflare Worker-proxyn (den sätter
+# X-Forwarded-Host: sagolunden.axenhorn.app). Proxyn måste alltså
+# finnas innan den här regeln gör någon nytta för .app-besökare.
+# Innan proxyn finns: verifiera origin med
+#   curl -H "X-Forwarded-Host: sagolunden.axenhorn.app" https://sagolunden.axenhorn.se/
+RewriteEngine On
+RewriteCond %{HTTP:X-Forwarded-Host} !^sagolunden\.axenhorn\.app$ [NC]
+RewriteCond %{HTTP_HOST} ^sagolunden\.axenhorn\.se$ [NC]
+RewriteRule ^(.*)$ https://sagolunden.axenhorn.app/$1 [R=308,L]
+
+# Tvinga HTTPS när sidan ligger bakom One.com.
+RewriteCond %{HTTPS} off
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]

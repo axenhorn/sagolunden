@@ -15,16 +15,22 @@ Full speldesign: `docs/GDD.md`. Backlog: `docs/TASKS.md`.
 Arbeta alltid från den uppgiftsfil Muse pekar på. Gör bara det som står i den filen.
 
 ## Tekniska regler (obligatoriska)
-- Ren HTML/CSS/JavaScript, inga ramverk, ingen build-step.
-  Filer: `index.html`, `style.css`, `app.js` (i repo-roten, så att de kan deployas som övriga appar).
+- React 19 + TypeScript i `src/`, byggt med Bun till `app/` (`bun run build`).
+  Den byggda appen i `app/` checkas in — deployen (GitHub Actions + SFTP)
+  laddar bara upp `app/`s innehåll till One.com, ingen build-step där.
+- Spelmotor, nivåer och regler ligger i `src/game/` + `src/game-rules.ts`
+  (oförändrade från Space-versionen). Sparning i `localStorage` under
+  nyckeln `sagolunden_v01`, via `src/local-store.ts` — det finns ingen
+  server/backend i den här appen (se README.md för varför).
 - Mobil-först, responsiv, touch + mus. Fungerar på iPhone i Safari. Startar på <2 sekunder.
-- All sparning i `localStorage` under nyckeln `sagolunden_v01`.
 - Ljud via Web Audio API (syntetiserat). Ljud av/på-knapp.
 - All copy i spelet på svenska. Kod-kommentarer på engelska.
 - Inga in-app-köp, inga liv/energi, inga annonser, ingen server/backend, ingen inloggning.
 - Ändringar direkt i `main`. Inga branches, inga pull requests.
   (Christophers stående regel för alla hans projekt, 2026-12-28.)
 - Rör aldrig filer utanför detta repo. Lägg aldrig in nycklar, lösenord eller tokens i kod eller filer.
+- Bygg om `app/` med `bun run build` efter varje kodändring, och kör
+  `bun test tests/` + typecheck innan du levererar.
 
 ## Kvalitetsregler
 - En ny spelare ska förstå spelet på 10 sekunder utan text-tutorial.

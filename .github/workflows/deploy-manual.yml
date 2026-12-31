@@ -1,0 +1,66 @@
+name: Publicera Sagolunden manuellt
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "app/**"
+      - "setup-tools/**"
+      - ".github/workflows/deploy-manual.yml"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Välj preview för förhandsgranskning eller publish för publicering"
+        required: true
+        type: choice
+        options:
+          - preview
+          - publish
+        default: preview
+      confirmation:
+        description: "För publish: skriv exakt PUBLICERA SAGOLUNDEN"
+        required: false
+        type: string
+      backup_confirmed:
+        description: "Jag har kontrollerat färsk backup av appfilerna"
+        required: true
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sagolunden-production-deploy
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Kontrollera att den byggda appen finns
+        shell: bash
+        run: |
+          set -euo pipefail
+          test -f app/index.html
+          test -f app/.htaccess
+          test -n "$(ls app/assets/*.js)"
+          test -n "$(ls app/assets/*.css)"
+      - name: Validate Python syntax before deployment
+        run: python3 -m compileall -q setup-tools
+      - name: Kontrollera och publicera via SFTP
+        env:
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_ROOT: ${{ secrets.SFTP_ROOT }}
+          DEPLOY_MODE: "${{ github.event_name == 'push' && 'publish' || inputs.mode }}"
+          DEPLOY_CONFIRM: "${{ github.event_name == 'push' && 'PUBLICERA SAGOLUNDEN' || inputs.confirmation }}"
+          BACKUP_CONFIRMED: "${{ github.event_name == 'push' && 'true' || inputs.backup_confirmed }}"
+        run: |
+          python3 -m pip install --quiet 'paramiko>=3.4,<5'
+          python3 setup-tools/deploy_sftp.py
